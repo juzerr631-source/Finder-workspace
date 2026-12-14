@@ -1,0 +1,15 @@
+# Never commit imported or generated company files
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.tsv
+*.pdf
+*.json
+*.zip
+*backup*
+*Catalogue_Finder_2*.html
+private/
+data/
+.env*
+.DS_Store
