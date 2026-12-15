@@ -14,3 +14,21 @@ html[data-theme=classic] summary{color:#000080}html[data-theme=classic] .notice{
 @media(max-width:800px){html[data-theme=classic] .wrap{margin:0;min-height:100vh}html[data-theme=classic] .brand{font-size:16px}html[data-theme=classic] #workspaceView,html[data-theme=classic] #catalogueView,html[data-theme=classic] #studio{padding:8px}html[data-theme=classic] .studioNav button{flex:1 1 auto;font-size:12px;min-height:40px}html[data-theme=classic] button,html[data-theme=classic] .btn{min-height:37px}html[data-theme=classic] .workspaceStatus{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}html[data-theme=classic] .desktopStatus span{min-width:0;overflow-wrap:anywhere}html[data-theme=classic] .titleRight{width:100%;justify-content:space-between}html[data-theme=classic] .sourceGrid{grid-template-columns:1fr}}
 }
 @media print{.desktopStatus,.themeControl{display:none!important}}
+
+@media print {
+ #printArea.customerPrint311{font:10pt Arial,sans-serif;color:#172839}
+ #printArea.customerPrint311 .customerHead311{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;border-bottom:2px solid #24445f;padding-bottom:4mm;break-inside:avoid}
+ #printArea.customerPrint311 .customerHead311 strong{font-size:17pt;color:#24445f;overflow-wrap:anywhere}
+ #printArea.customerPrint311 .customerHead311 h1{font-size:19pt;text-align:right}
+ #printArea.customerPrint311 .customerHead311 p{font-size:9pt}
+ #printArea.customerPrint311 .printMeta{font-size:10pt;gap:2mm 8mm;white-space:pre-wrap;overflow-wrap:anywhere}
+ #printArea.customerPrint311 table{table-layout:fixed;margin:5mm 0;font-size:9.5pt}
+ #printArea.customerPrint311 th,#printArea.customerPrint311 td{padding:2mm 1.5mm;border:1px solid #bdc9d4}
+ #printArea.customerPrint311 th{background:#e5edf3!important;color:#24445f!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #printArea.customerPrint311 td:nth-child(n+5){text-align:right;font-variant-numeric:tabular-nums}
+ #printArea.customerPrint311 .printTotals{width:105mm;font-size:10pt}
+ #printArea.customerPrint311 .printTotals div{gap:6mm;border-bottom:1px solid #dce3e9;padding:1.5mm}
+ #printArea.customerPrint311 .printTotals div:last-child{font-size:12pt;border-top:2px solid #24445f;background:#e5edf3;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #printArea.customerPrint311 .customerTerms311{margin-top:5mm;border-top:1px solid #bdc9d4;padding-top:2mm}
+ #printArea.customerPrint311 .customerTerms311 h3{font-size:11pt;color:#24445f;margin:0 0 2mm;break-after:avoid}
+}
