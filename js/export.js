@@ -23,7 +23,7 @@ function customerSheet311(){
  const cell=(v,style=0)=>({v,style});
  const span=(v,a,b,style=0,height=20)=>{let c={};c[a]=cell(v,style);let r=add(c,height);merge(r,a,b);return r};
  const textHeight=(v,w)=>Math.max(22,Math.min(380,15*Math.max(1,String(v??'').split(/\r?\n/).reduce((n,x)=>n+Math.max(1,Math.ceil(x.length/w)),0))+8));
- const pair=(k,v,k2,v2)=>{let r=add({A:cell(k,4),C:cell(v),G:cell(k2,4),I:cell(v2)},Math.max(textHeight(v,47),textHeight(v2,28)));merge(r,'A','B');merge(r,'C','F');merge(r,'G','H');merge(r,'I','K');return r};
+ const pair=(k,v,k2,v2)=>{let r=add({A:cell(k,4),C:cell(v),G:cell(k2,4),I:cell(v2)},Math.max(textHeight(k,16),textHeight(k2,19),textHeight(v,47),textHeight(v2,28)));merge(r,'A','B');merge(r,'C','F');merge(r,'G','H');merge(r,'I','K');return r};
  span(doc.supplier||'','A','K',5,32);
  span(docTitle(),'A','K',6,30);
  pair('Reference',doc.refNo,'Date',doc.docDate);
