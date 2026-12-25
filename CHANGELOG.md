@@ -1,3 +1,6 @@
+## 3.2.1 — Dark Knight theme
+- Added an original midnight-black, graphite and muted-gold screen theme with a persistent theme preference. Existing themes, calculation logic and printed documents remain unchanged.
+
 ## 3.2 — Ra’s al Excel
 - Added a dedicated Lead Calculator tab with category-based shortage estimates and session-editable rules.
 - Optional upcoming-quantity mapping for local and Google Sheet stock imports; incoming quantities and ETAs are tentative.

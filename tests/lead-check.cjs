@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const elements=new Map();
-function element(id='',markup=''){const value=markup.match(/\bvalue="([^"]*)"/)?.[1]||'';return {id,value,hidden:/\bhidden\b/.test(markup),dataset:{},classList:{add(){},remove(){},toggle(){}},addEventListener(){},replaceChildren(){},append(){},focus(){},scrollIntoView(){},click(){this.onclick?.()},checked:false,innerHTML:'',textContent:''}}
+function element(id='',markup=''){const value=markup.match(/\bvalue="([^"]*)"/)?.[1]||'';return {id,value,hidden:/\bhidden\b/.test(markup),dataset:{},classList:{add(){},remove(){},toggle(){}},addEventListener(name,fn){(this.listeners??={})[name]=fn},replaceChildren(){},append(){},focus(){},scrollIntoView(){},click(){this.onclick?.()},checked:false,innerHTML:'',textContent:''}}
 for(const tag of html.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g)){assert(!elements.has(tag[1]),'Duplicate ID: '+tag[1]);elements.set(tag[1],element(tag[1],tag[0]))}
 const stockRows=[],leadRows=[];
 const document={getElementById:id=>elements.get(id)||null,documentElement:element(),addEventListener(){},createElement:()=>element(),querySelectorAll:sel=>sel==='[data-lead-row]'?leadRows:sel==='[data-stock-row]'?stockRows:[]};
@@ -39,4 +39,7 @@ run('clearStockSnapshot()');assert.equal(get('leadStock').textContent,'—');
 get('tabLead').click();assert.equal(get('leadView').hidden,false);get('tabCat').click();assert.equal(get('leadView').hidden,true);assert.equal(get('catalogueView').hidden,false);
 assert.equal(run("calculateLead({sku:'TEST-A',qty:NaN,stock:10}).text"),'Qty TBC');
 assert.equal(run("parseStockRows(sample,1,'0','1').upcoming.size"),0);
+const theme=get('themeSelect');theme.value='knight';theme.listeners.change();assert.equal(document.documentElement.dataset.theme,'knight');assert.equal(storage.get('finderWorkspaceTheme'),'knight');
+run(fs.readFileSync(path.join(root,'js/theme.js'),'utf8'));assert.equal(document.documentElement.dataset.theme,'knight');assert.equal(theme.value,'knight');
+for(const value of ['modern','classic']){theme.value=value;theme.listeners.change();assert.equal(document.documentElement.dataset.theme,value);assert.equal(storage.get('finderWorkspaceTheme'),value)}
 console.log('PASS: actual scripts initialized; stock mapping, missing and duplicate SKU, all category rules, upcoming ETA, editable settings, RFQ transfer/combined demand, stale sync, clear stock, and navigation.');

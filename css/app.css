@@ -56,3 +56,54 @@ html[data-theme=classic] .leadCell[data-state=ready]{color:#0b622c}
 html[data-theme=classic] .leadCell[data-state=partial],html[data-theme=classic] .leadCell[data-state=short]{color:#8a4a00}
 html[data-theme=classic] .leadCell[data-state=unknown]{color:#555}
 @media(max-width:600px){.leadMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 3.2.1: Dark Knight — original cinematic night-operations aesthetic, screen only. */
+@media screen {
+html[data-theme=knight]{--night:#090b0f;--surface:#10141a;--raised:#171d25;--field:#0d1117;--edge:#303944;--ink:#f0f2f5;--secondary:#aeb8c6;--metal:#c7b27c;--metal-bright:#e0cc96;--ready:#79d1a5;--warning:#e3ba78;font-family:Inter,system-ui,Arial,sans-serif;background:var(--night);color:var(--ink);color-scheme:dark}
+html[data-theme=knight] body{background:radial-gradient(ellipse at 75% 0%,#242d38 0,transparent 44%),linear-gradient(160deg,#0d1117 0%,#080a0e 65%);min-height:100vh;color:var(--ink)}
+html[data-theme=knight] .wrap{max-width:1350px;padding:25px}
+html[data-theme=knight] .wrap>header{padding:18px 22px;background:linear-gradient(115deg,#11151b 15%,#222b35 100%);border:1px solid var(--edge);border-top:3px solid var(--metal);box-shadow:0 14px 35px #0005;border-radius:4px}
+html[data-theme=knight] .brand{font-size:25px;letter-spacing:2px;color:#e8ebee;font-weight:800}
+html[data-theme=knight] .brand b{color:var(--metal-bright)}
+html[data-theme=knight] .brand span:not(.appIcon){color:var(--secondary)!important;letter-spacing:0}
+html[data-theme=knight] .sub{color:#b3bdc8;letter-spacing:1px;font-size:12px}
+html[data-theme=knight] h1{color:#f3f4f6;letter-spacing:-.7px}
+html[data-theme=knight] h2{color:#e1e4e8;font-size:19px}
+html[data-theme=knight] p,html[data-theme=knight] .muted,html[data-theme=knight] .detail,html[data-theme=knight] .statusText,html[data-theme=knight] #studio label,html[data-theme=knight] .sourceGrid label,html[data-theme=knight] footer{color:var(--secondary)}
+html[data-theme=knight] .panel,html[data-theme=knight] details{background:linear-gradient(155deg,var(--surface),#151b22);border:1px solid var(--edge);border-radius:5px;box-shadow:0 7px 22px #0003}
+html[data-theme=knight] .workspaceStatus .panel{background:var(--surface);border-top:2px solid #565e67}
+html[data-theme=knight] .workspaceStatus strong{color:#dce1e7}
+html[data-theme=knight] .statusText[data-loaded=true]{color:var(--ready)}
+html[data-theme=knight] .studioNav{gap:5px;margin:18px 0 8px;padding:5px;background:#0c1015;border:1px solid var(--edge);border-radius:4px}
+html[data-theme=knight] .studioNav button{flex:1 1 auto;background:#141920;color:var(--secondary);border:1px solid transparent;border-radius:3px}
+html[data-theme=knight] .studioNav button.active{background:#252c34;color:var(--metal-bright);border-color:#56606a;border-bottom:2px solid var(--metal-bright)}
+html[data-theme=knight] button,html[data-theme=knight] .btn{background:var(--metal);color:#101318;border:1px solid #e0ca92;border-radius:4px;transition:background .15s,border-color .15s}
+html[data-theme=knight] button.alt,html[data-theme=knight] .btn{background:#252d36;color:var(--ink);border:1px solid #46515d}
+html[data-theme=knight] .card .btn{background:#252d36!important;color:var(--ink)!important}
+html[data-theme=knight] button:not(:disabled):hover,html[data-theme=knight] .btn:hover{filter:brightness(1.14)}
+html[data-theme=knight] button:disabled{opacity:.48}
+html[data-theme=knight] input:not([type=file]),html[data-theme=knight] select,html[data-theme=knight] textarea,html[data-theme=knight] #studio input:not([type=file]),html[data-theme=knight] #studio select,html[data-theme=knight] #studio textarea{background:var(--field);color:var(--ink);border:1px solid #45505c;border-radius:4px;accent-color:var(--metal)}
+html[data-theme=knight] input::placeholder,html[data-theme=knight] textarea::placeholder{color:#8895a5}
+html[data-theme=knight] input[type=file]{max-width:100%;color:var(--secondary)}
+html[data-theme=knight] input[type=file]::file-selector-button{background:#252d36;color:var(--ink);border:1px solid #46515d;border-radius:4px;padding:7px 10px;margin-right:8px}
+html[data-theme=knight] :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--metal-bright);outline-offset:2px}
+html[data-theme=knight] .pill{background:#20262e;color:#d8dfe7;border:1px solid #46515d;border-radius:4px}
+html[data-theme=knight] .code,html[data-theme=knight] summary{color:var(--metal-bright)}
+html[data-theme=knight] .tag{color:#bbc7d3}
+html[data-theme=knight] .card{background:var(--raised);border:1px solid #36414e;border-radius:4px}
+html[data-theme=knight] .card:hover{border-color:#646e79}
+html[data-theme=knight] .notice{background:#252019;color:#efd7a9;border:1px solid #6b5432;border-radius:4px}
+html[data-theme=knight] .item,html[data-theme=knight] .bulkitem,html[data-theme=knight] .savedItem,html[data-theme=knight] .rfqTable td,html[data-theme=knight] .totalLine{border-color:#343f4b}
+html[data-theme=knight] .rfqTable th{background:#1e2630;color:#e0e5eb}
+html[data-theme=knight] .rfqTable tbody tr:nth-child(even){background:#ffffff03}
+html[data-theme=knight] .leadMetrics>div,html[data-theme=knight] .leadResult{background:#0e141b;border-color:#45505d;border-radius:4px}
+html[data-theme=knight] .leadMetrics span,html[data-theme=knight] .leadResult>span{color:var(--secondary)}
+html[data-theme=knight] .leadResult[data-state=ready]{border-left-color:var(--ready)}
+html[data-theme=knight] .leadResult[data-state=partial],html[data-theme=knight] .leadResult[data-state=short]{border-left-color:var(--warning)}
+html[data-theme=knight] .leadCell[data-state=ready]{color:var(--ready)}
+html[data-theme=knight] .leadCell[data-state=partial],html[data-theme=knight] .leadCell[data-state=short]{color:var(--warning)}
+html[data-theme=knight] .leadCell[data-state=unknown]{color:var(--secondary)}
+html[data-theme=knight] .desktopStatus{background:#11161d;color:#bec7d1;border:1px solid #35404c;padding:5px;border-radius:3px}
+html[data-theme=knight] .desktopStatus i{background:var(--ready)}
+@media(max-width:800px){html[data-theme=knight] .wrap{padding:12px}html[data-theme=knight] .wrap>header{padding:14px}html[data-theme=knight] .brand{font-size:20px;letter-spacing:1px}}
+}

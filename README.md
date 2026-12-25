@@ -1,4 +1,4 @@
-# Finder Workspace 3.2 — Ra’s al Excel
+# Finder Workspace 3.2.1 — Ra’s al Excel
 
 A source-only, browser-based RFQ and quotation workstation, adapted from Finder 2.6.2. The repository contains no catalogue, company product records, prices, customer data or quotation files. Import authorised source files each session. No backend or runtime CDN required.
 
@@ -33,7 +33,7 @@ Only upload the contents of this source folder, not your old single-file Finder,
 JavaScript syntax checks; Chromium functional checks using locally injected HTML/scripts and a synthetic workbook, with a storage shim (browser navigation was blocked in the test environment). Checked initial empty index, auto column mapping, price load, synonym search, line pricing, discounts and GST, print document generation, draft-save logic, source clearing, and local migration of a 2.6.2 index. Actual deployment, browser storage persistence, physical PDF opening/printing, large production Excel files and mobile use require further testing. Generic quotation layout, not company approved. No automatic PDF-only catalogue extraction or PWA in this release.
 
 ## Classic edition
-The default screen theme evokes Windows 98/2000; switch to Modern dark from the title bar. Theme preference alone is saved if browser storage permits. The print stylesheet is unchanged. The separate standalone HTML release embeds the same local CSS and scripts so Android content:// does not need to resolve sibling files. Keep source ZIP for future edits.
+The default screen theme evokes Windows 98/2000; switch to Modern dark or Dark Knight from the title bar. Theme preference alone is saved if browser storage permits. The print stylesheet is unchanged. The separate standalone HTML release embeds the same local CSS and scripts so Android content:// does not need to resolve sibling files. Keep source ZIP for future edits.
 
 
 ## Lead Calculator (3.2)
