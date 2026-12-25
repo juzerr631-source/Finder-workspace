@@ -32,3 +32,27 @@ html[data-theme=classic] summary{color:#000080}html[data-theme=classic] .notice{
  #printArea.customerPrint311 .customerTerms311{margin-top:5mm;border-top:1px solid #bdc9d4;padding-top:2mm}
  #printArea.customerPrint311 .customerTerms311 h3{font-size:11pt;color:#24445f;margin:0 0 2mm;break-after:avoid}
 }
+
+
+/* Lead Calculator — shared with both existing workspace themes. */
+.leadMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0}
+.leadMetrics>div{padding:13px;border:1px solid #466079;background:#111e2d;border-radius:6px;min-width:0}
+.leadMetrics span,.leadResult>span{display:block;font-size:13px;margin-bottom:6px;color:#aab8ca}
+.leadMetrics strong{font-size:23px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.leadResult{border:1px solid #466079;border-left:4px solid #91a3bc;padding:16px;background:#111e2d;border-radius:6px;margin:12px 0}
+.leadResult strong{display:block;font-size:clamp(18px,3vw,26px);overflow-wrap:anywhere}
+.leadResult p{margin:8px 0 0;font-size:14px}
+.leadResult[data-state=ready]{border-left-color:#4bbd89}
+.leadResult[data-state=partial],.leadResult[data-state=short]{border-left-color:#ffb05c}
+.leadCell{min-width:165px;max-width:240px;line-height:1.35;overflow-wrap:anywhere}
+.leadCell[data-state=ready]{color:#66d7a4}
+.leadCell[data-state=partial],.leadCell[data-state=short]{color:#ffbd78}
+.leadCell[data-state=unknown]{color:#aab8ca}
+html[data-theme=classic] .leadMetrics>div,html[data-theme=classic] .leadResult{background:#fff;border-radius:0;border:2px inset #ddd;color:#111}
+html[data-theme=classic] .leadMetrics span,html[data-theme=classic] .leadResult>span{color:#444}
+html[data-theme=classic] .leadResult[data-state=ready]{border-left:5px solid #167541}
+html[data-theme=classic] .leadResult[data-state=partial],html[data-theme=classic] .leadResult[data-state=short]{border-left:5px solid #a65a00}
+html[data-theme=classic] .leadCell[data-state=ready]{color:#0b622c}
+html[data-theme=classic] .leadCell[data-state=partial],html[data-theme=classic] .leadCell[data-state=short]{color:#8a4a00}
+html[data-theme=classic] .leadCell[data-state=unknown]{color:#555}
+@media(max-width:600px){.leadMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}

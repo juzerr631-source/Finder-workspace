@@ -1,4 +1,4 @@
-# Finder Workspace 3.0.1 Classic
+# Finder Workspace 3.2 — Ra’s al Excel
 
 A source-only, browser-based RFQ and quotation workstation, adapted from Finder 2.6.2. The repository contains no catalogue, company product records, prices, customer data or quotation files. Import authorised source files each session. No backend or runtime CDN required.
 
@@ -34,3 +34,13 @@ JavaScript syntax checks; Chromium functional checks using locally injected HTML
 
 ## Classic edition
 The default screen theme evokes Windows 98/2000; switch to Modern dark from the title bar. Theme preference alone is saved if browser storage permits. The print stylesheet is unchanged. The separate standalone HTML release embeds the same local CSS and scripts so Android content:// does not need to resolve sibling files. Keep source ZIP for future edits.
+
+
+## Lead Calculator (3.2)
+
+- Import an authorised product master and map category (A/B/C), SKU and description. Map the ready-stock quantity and optionally an upcoming-quantity column in the existing Ready stock integration; the same mappings are reused by Google Sheet refreshes.
+- The Lead Calculator tab shows the available-now quantity, remaining balance, upcoming quantity and estimated lead time. Upcoming stock is never counted as ready, and the ETA is always tentative. The default rules are A = TBC, B = 10–12 weeks (Sea, estimated), C = 3–4 weeks (estimated); edit them in session settings. Unknown category means TBC for unfulfilled demand.
+- Missing/duplicate SKU stock, invalid quantities and failed Google sync are not interpreted as zero stock. Repeated SKU lines in RFQ Studio are checked against combined demand, not independently. Estimates update when stock, quantities, category or settings change.
+- Add a calculated article to RFQ Studio with its requested quantity. Lead estimates are for internal review; use the existing document Lead time field for approved commercial terms. Existing Excel/PDF layouts are unchanged. No actual inventory or customer data is included in this repository.
+
+Run the synthetic integration check with `node tests/lead-check.cjs` (no network or external dependencies). It exercises the loaded application scripts in a minimal DOM scaffold; test the actual browser and authorised source files before production use.
